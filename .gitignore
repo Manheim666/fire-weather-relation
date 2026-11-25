@@ -1,0 +1,12 @@
+data/raw/*
+data/processed/*
+logs/
+!**/.gitkeep
+.ipynb_checkpoints/
+__pycache__/
+
+# account keys (never commit)
+.env
+models/
+catboost_info/
+graphify-out/

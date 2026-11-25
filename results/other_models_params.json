@@ -1,0 +1,94 @@
+{
+ "rf_D": {
+  "params": {
+   "max_depth": 20,
+   "min_samples_leaf": 84,
+   "max_features": 0.12327888636386368,
+   "class_weight": "none"
+  },
+  "trees": null,
+  "inner_pr_auc": 0.28515983725804883
+ },
+ "et_D": {
+  "params": {
+   "max_depth": 10,
+   "min_samples_leaf": 11,
+   "max_features": 0.326480093556127,
+   "class_weight": "none"
+  },
+  "trees": null,
+  "inner_pr_auc": 0.27984365346088624
+ },
+ "xgb_D": {
+  "params": {
+   "learning_rate": 0.03268704431863924,
+   "subsample": 0.5829882697727115,
+   "colsample_bytree": 0.5246094683273275,
+   "reg_lambda": 0.2333585402663936,
+   "spw": "1",
+   "max_depth": 4,
+   "min_child_weight": 27.23528498388682
+  },
+  "trees": 111,
+  "inner_pr_auc": 0.2901274008280733
+ },
+ "lgb_D": {
+  "params": {
+   "learning_rate": 0.04246145080311338,
+   "subsample": 0.7811248163637642,
+   "colsample_bytree": 0.893108085087125,
+   "reg_lambda": 6.282874758395149,
+   "spw": "1",
+   "num_leaves": 12,
+   "min_child_samples": 282
+  },
+  "trees": 80,
+  "inner_pr_auc": 0.2866645323871508
+ },
+ "rf_C": {
+  "params": {
+   "max_depth": 10,
+   "min_samples_leaf": 8,
+   "max_features": 0.15643836762152155,
+   "class_weight": "none"
+  },
+  "trees": null,
+  "inner_pr_auc": 0.31899811811098716
+ },
+ "et_C": {
+  "params": {
+   "max_depth": 20,
+   "min_samples_leaf": 7,
+   "max_features": 0.5566847282271946,
+   "class_weight": "none"
+  },
+  "trees": null,
+  "inner_pr_auc": 0.31114666027825133
+ },
+ "xgb_C": {
+  "params": {
+   "learning_rate": 0.01211640876090224,
+   "subsample": 0.8819408581119461,
+   "colsample_bytree": 0.42694635500590594,
+   "reg_lambda": 0.5885380615175553,
+   "spw": "1",
+   "max_depth": 7,
+   "min_child_weight": 1.1496588675991937
+  },
+  "trees": 228,
+  "inner_pr_auc": 0.3292947578542982
+ },
+ "lgb_C": {
+  "params": {
+   "learning_rate": 0.013095448281872002,
+   "subsample": 0.5788131318049959,
+   "colsample_bytree": 0.9967115244233167,
+   "reg_lambda": 0.11023572535166483,
+   "spw": "1",
+   "num_leaves": 48,
+   "min_child_samples": 34
+  },
+  "trees": 132,
+  "inner_pr_auc": 0.3211398879550232
+ }
+}

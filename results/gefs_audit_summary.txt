@@ -1,0 +1,31 @@
+rows 91712, dates 2002-07-02 to 2026-11-01
+
+Mean and spread of GEFS minus ERA5, by source:
+            d_t12       d_tmax        d_rh       
+             mean   std   mean   std  mean    std
+source                                           
+operational -1.16  3.07  -1.18  2.97 -3.88  12.69
+reforecast  -1.37  3.01  -1.19  2.96 -1.55  12.86
+
+Flagged city-days: 311 of 91712 (0.339%)
+Flagged distinct dates: 289  (a broken download hits all 16 cities on one date)
+Dates with flags in >= 8 cities: []
+
+Flags per year and source:
+date  source     
+2002  reforecast      3
+2003  reforecast      3
+2012  reforecast      9
+2013  reforecast      2
+2014  reforecast      9
+2015  reforecast      4
+2016  reforecast     12
+2017  reforecast     23
+2018  reforecast     27
+2019  reforecast     41
+2021  operational    26
+2022  operational    32
+2023  operational    29
+2024  operational    34
+2025  operational    17
+2026  operational    40

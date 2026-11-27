@@ -49,11 +49,12 @@ check against CEMS, local FWI, FWI hybrid · 15 all models side by side · 16 te
 ## Setup in short
 
 - One row = one city on one day T. Label = 1 if VIIRS S-NPP saw a vegetation fire (type 0, confidence nominal
-  or high) within 20 km of any of the city's centres on day T. Features use data up to the end of day T-1,
+  or high) within 20 km of any of the city's centres on day T. Gas flares and other industrial heat
+  sources are removed first (9 grid cells, 1,151 detections, 1.7 %). Features use data up to the end of day T-1,
   plus the GEFS weather forecast for day T issued before T.
 - Cases: **D** fire history · W weather only · **C** history + weather (ERA5, FWI codes, GEFS forecast for T) · B C + place and season.
 - Years: 2012 warm-up, train 2013-2019, 2020 left out (no GEFS archive for Jan-Sep 2020), validation 2021-2022,
-  test 2023-01-01 to 2026-10-31 locked.
+  test 2023-01-01 to 2026-07-31 locked (FIRMS data end on 31 Jul 2026).
 - Everything that uses labels (the day-of-year fire normal `clim_doy`, tuning, cut-offs) is fitted on train
   years only. `clim_doy` for a train row is built leave-one-year-out, so a year never helps make its own normal.
 - Tuning: Optuna, 60 tries, fit 2013-2017, judged on 2018-2019. Final fit 2013-2019, 3 seeds averaged.
@@ -63,42 +64,45 @@ check against CEMS, local FWI, FWI hybrid · 15 all models side by side · 16 te
 
 ## Results on validation 2021-2022
 
-Fire days are 5.6 % of city-days, so a coin toss scores 0.056.
+Fire days are 5.3 % of city-days, so a coin toss scores 0.053.
 
 PR-AUC:
 
 | model | D (history) | C (+ weather) | C − D, 95 % range |
 |---|---|---|---|
-| CatBoost | 0.223 | **0.269** | +0.047 [+0.027, +0.065] |
-| ExtraTrees | 0.223 | 0.270 | +0.047 [+0.031, +0.060] |
-| random forest | 0.218 | 0.271 | +0.052 [+0.034, +0.068] |
-| LightGBM | 0.223 | 0.267 | +0.044 [+0.026, +0.063] |
-| XGBoost | 0.228 | 0.271 | +0.043 [+0.021, +0.061] |
-| logistic regression | 0.217 | 0.251 | +0.033 [+0.018, +0.047] |
-| FWI hybrid | 0.194 | 0.263 | +0.069 [+0.041, +0.093] |
+| CatBoost | 0.221 | **0.263** | +0.042 [+0.020, +0.062] |
+| ExtraTrees | 0.224 | 0.260 | +0.037 [+0.020, +0.052] |
+| random forest | 0.212 | 0.262 | +0.050 [+0.031, +0.066] |
+| LightGBM | 0.216 | 0.247 | +0.031 [+0.012, +0.049] |
+| XGBoost | 0.215 | 0.257 | +0.042 [+0.019, +0.061] |
+| logistic regression | 0.204 | 0.242 | +0.038 [+0.022, +0.052] |
+| FWI hybrid | 0.181 | 0.250 | +0.069 [+0.038, +0.097] |
 
 At the best-F2 cut-off:
 
 | | recall | precision | F1 | F2 |
 |---|---|---|---|---|
-| persistence | 0.58 | 0.13 | 0.21 | 0.34 |
-| CatBoost D | 0.63 | 0.16 | 0.25 | 0.39 |
-| CatBoost C | 0.61 | 0.20 | 0.30 | 0.43 |
+| persistence | 0.55 | 0.12 | 0.20 | 0.32 |
+| CatBoost D | 0.60 | 0.14 | 0.23 | 0.37 |
+| CatBoost C | 0.71 | 0.15 | 0.25 | 0.41 |
 
-Baselines (PR-AUC): persistence 0.159, climatology 0.141, raw FWI 0.107, CEMS FWI 0.092, local FWI 0.121.
-Weather only (CatBoost W) 0.171. Case B 0.277.
+Baselines (PR-AUC): persistence 0.152, climatology 0.131, raw FWI 0.103, CEMS FWI 0.090, local FWI 0.104.
+Weather only (CatBoost W) 0.154. Case B 0.261 (B − C −0.002 [−0.009, +0.004], no gain).
+
+Weather ceiling (section 10b, upper bound only): adding the observed ERA5 weather of day T itself gives
+C_T 0.280. So the forecast model C gets 72 % [52, 88] of the most weather could add (C − D +0.042 of C_T − D +0.058).
 
 What this says:
 - **Weather adds a clear gain for every model family.** The C − D range is above 0 for all of them.
-- **Model choice matters little.** On C the tree models are within 0.002 of CatBoost.
+- **Model choice matters little.** On C, random forest, ExtraTrees and XGBoost are within 0.006 of CatBoost (LightGBM −0.016).
 - **FWI:** our FWI matches the official CEMS FWI (median correlation 0.92 per city), and both are weak here
-  (below the seasonal average). A local FWI (refit on Azerbaijan) is better but still below persistence.
-  FWI as the base of an ML model (hybrid) is below plain CatBoost (D 0.194 vs 0.223, C 0.263 vs 0.269).
-- SHAP for CatBoost C: history 32 %, forecast 36 %, observed weather 32 %.
-- Feature groups on train-year folds (section 8): ring +0.005, night +0.001, weather +0.039 over the previous step.
+  (below the seasonal average). A local FWI (refit on Azerbaijan) is no better (0.104 vs 0.103) and below persistence.
+  FWI as the base of an ML model (hybrid) is below plain CatBoost (D 0.181 vs 0.221, C 0.250 vs 0.263).
+- SHAP for CatBoost C: history 32 %, forecast 35 %, observed weather 33 %.
+- Feature groups on train-year folds (section 8): ring +0.003, night +0.005, weather +0.034 over the previous step.
 
 Tables: `results/all_models_val.csv`, `results/weather_gain_per_model.csv`, `results/all_models_vs_catboost.csv`,
-`results/val_metrics.csv`, `results/compare.csv`. Plots: `results/all_models.png`, `results/pr_curves_years_fwi.png`.
+`results/val_metrics.csv`, `results/compare.csv`, `results/weather_ceiling.csv`. Plots: `results/all_models.png`, `results/pr_curves_years_fwi.png`.
 
 ## Limits
 

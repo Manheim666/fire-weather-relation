@@ -59,8 +59,8 @@ check against CEMS, local FWI, FWI hybrid · 15 all models side by side · 16 te
   years only. `clim_doy` for a train row is built leave-one-year-out, so a year never helps make its own normal.
 - Tuning: Optuna, 60 tries, fit 2013-2017, judged on 2018-2019. Final fit 2013-2019, 3 seeds averaged.
 - Score: PR-AUC. Cut-off: the one with the best F2 on validation (recall counts four times as much as
-  precision, since a missed fire costs more than a false alarm). Uncertainty: paired block bootstrap over
-  city-months, 2000 draws.
+  precision, since a missed fire costs more than a false alarm). Uncertainty: paired block bootstrap, 2000 draws,
+  7-day blocks with all 16 cities of a day kept together (city-month blocks as a check).
 
 ## Results on validation 2021-2022
 
@@ -70,13 +70,13 @@ PR-AUC:
 
 | model | D (history) | C (+ weather) | C − D, 95 % range |
 |---|---|---|---|
-| CatBoost | 0.221 | **0.263** | +0.042 [+0.020, +0.062] |
-| ExtraTrees | 0.224 | 0.260 | +0.037 [+0.020, +0.052] |
-| random forest | 0.212 | 0.262 | +0.050 [+0.031, +0.066] |
-| LightGBM | 0.216 | 0.247 | +0.031 [+0.012, +0.049] |
-| XGBoost | 0.215 | 0.257 | +0.042 [+0.019, +0.061] |
-| logistic regression | 0.204 | 0.242 | +0.038 [+0.022, +0.052] |
-| FWI hybrid | 0.181 | 0.250 | +0.069 [+0.038, +0.097] |
+| CatBoost | 0.221 | **0.263** | +0.042 [+0.016, +0.070] |
+| ExtraTrees | 0.224 | 0.260 | +0.037 [+0.017, +0.057] |
+| random forest | 0.212 | 0.262 | +0.050 [+0.027, +0.072] |
+| LightGBM | 0.216 | 0.247 | +0.031 [+0.011, +0.050] |
+| XGBoost | 0.215 | 0.257 | +0.042 [+0.016, +0.066] |
+| logistic regression | 0.204 | 0.242 | +0.038 [+0.019, +0.058] |
+| FWI hybrid | 0.181 | 0.250 | +0.069 [+0.033, +0.103] |
 
 At the best-F2 cut-off:
 

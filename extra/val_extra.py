@@ -1,7 +1,7 @@
 """Extra validation numbers and figures for the report, from the saved pipeline outputs.
 
 Reads validation predictions (results/val_preds.parquet, 2021-2022) and labels. From the test years it only counts fire days (labels), and scores no model on them.
-Run: uv run --with pandas --with pyarrow --with scikit-learn --with matplotlib python experiments/val_extra.py
+Run: uv run --with pandas --with pyarrow --with scikit-learn --with matplotlib python extra/val_extra.py
 """
 import json, pathlib
 import numpy as np, pandas as pd
@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import average_precision_score as AP
 
-PIPE = pathlib.Path.home() / "Desktop/wildfire_updated"
+PIPE = pathlib.Path(__file__).resolve().parent.parent   # repository root
 OUT = pathlib.Path(__file__).parent / "results"
 OUT.mkdir(exist_ok=True)
 SEED, N_BOOT, BLOCK_DAYS, DELTA = 42, 2000, 7, 0.02   # same as the notebook

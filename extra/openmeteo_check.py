@@ -3,12 +3,12 @@
 The notebook calls the archive API without a `models` parameter. This compares the stored hourly
 temperature for Baku (data/raw/era5/Baku_2012_2026.parquet) with the API for named products, 1-3 July
 of several years. A max difference of 0.0 means the stored series is that product.
-Run: uv run --with pandas --with pyarrow python experiments/openmeteo_check.py
+Run: uv run --with pandas --with pyarrow python extra/openmeteo_check.py
 """
 import json, pathlib, urllib.request
 import pandas as pd
 
-PIPE = pathlib.Path.home() / "Desktop/wildfire_updated"
+PIPE = pathlib.Path(__file__).resolve().parent.parent   # repository root
 la, lo = json.load(open(PIPE / "config/cities.json"))["Baku"][:2]
 h = pd.read_parquet(PIPE / "data/raw/era5/Baku_2012_2026.parquet")
 h["Timestamp"] = pd.to_datetime(h.Timestamp)

@@ -10,3 +10,4 @@ __pycache__/
 models/
 catboost_info/
 graphify-out/
+extra/results/
